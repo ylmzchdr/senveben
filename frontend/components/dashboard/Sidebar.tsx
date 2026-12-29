@@ -53,7 +53,6 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
       settings: "Ayarlar",
       help: "Yardım Merkezi",
       platform: "SenVeBen.com.tr KALİTESİNDE GÜVENLİ DENEYİM",
-
       menu: "Kumanda Merkezi",
       account: "Hesabım",
       special: "Özel",
@@ -77,7 +76,6 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
       settings: "Tənzimləmələr",
       help: "Kömək Mərkəzi",
       platform: "SenVeBen.com.tr KEYFİYYƏTİNDƏ TƏHLÜKƏSİZ TƏCRÜBƏ",
-
       menu: "İdarəetmə Mərkəzi",
       account: "Hesabım",
       special: "Xüsusi",
