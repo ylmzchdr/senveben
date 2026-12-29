@@ -21,7 +21,6 @@ import Topbar from "@/components/dashboard/Topbar";
 import Sidebar from "@/components/dashboard/Sidebar";
 import { useI18n } from "@/lib/i18n-context";
 import { api } from "@/lib/api";
-
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{
@@ -218,20 +217,22 @@ export default function DashboardPage() {
         <main className="min-h-screen min-w-0 flex-1 overflow-x-hidden">
           <div className="w-full pl-0 pr-4 pb-10 pt-4 sm:pr-5 md:pr-6 lg:pr-7 xl:pr-8">
 
-            {/* senveben LOGO + SLOGAN */}
+            {/* =====================================================
+                senveben LOGO + SLOGAN
+            ===================================================== */}
             <div className="mb-2 flex w-full flex-col items-center justify-center gap-3 text-center">
 
-              <div className="flex select-none items-center gap-2.5">
-                <img
-                  src="/apple-icon.png"
-                  alt="SenVeBen Logo"
-                  className="h-10 w-10 rounded-xl border border-amber-500/40 object-cover shadow-lg shadow-amber-500/20"
-                />
+              <div className="flex select-none items-center gap-2">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/20 border border-amber-500/40 shadow-lg shadow-amber-500/20">
+                  <span className="text-xl font-black tracking-tighter text-amber-400">
+                    E
+                  </span>
+                </div>
 
                 <h1 className="text-3xl font-black tracking-tight text-amber-400">
                   senveben
                   <span className="text-xl font-bold text-amber-300">
-                    .com.tr
+                    .TR
                   </span>
                 </h1>
               </div>
@@ -256,10 +257,9 @@ export default function DashboardPage() {
                 onOpenMobileMenu={() => setIsSidebarOpen(true)}
               />
             </div>
-
-            <div className="mb-6">
-              <OnlineUsers />
-            </div>
+<div className="mb-6">
+  <OnlineUsers />
+</div>
 
             <section className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
 
@@ -316,3 +316,217 @@ export default function DashboardPage() {
             <section className="mt-6 grid w-full grid-cols-1 gap-6 md:grid-cols-2">
 
               {/* CANLI SOHBET */}
+              <Link href="/messages" className="group block min-w-0">
+                <div className="relative h-full overflow-hidden rounded-3xl border border-amber-900/40 bg-gradient-to-br from-[#2A1309] to-[#140804] p-6 shadow-xl shadow-amber-500/5 backdrop-blur-xl transition-all duration-300 hover:border-amber-500/60">
+
+                  <div className="absolute right-0 top-0 -mr-10 -mt-10 h-32 w-32 rounded-full bg-amber-500/10 blur-3xl transition-all duration-500 group-hover:bg-amber-500/20" />
+
+                  <div className="relative mb-4 flex items-center gap-4">
+
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/20">
+                      <Camera className="h-5 w-5 animate-pulse text-amber-400" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold tracking-wide text-amber-100 md:text-base">
+                        {t.dashboard.liveChatTitle}
+                      </h3>
+
+                      <span className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-emerald-400">
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                        {t.dashboard.liveChatStatus}
+                      </span>
+                    </div>
+
+                  </div>
+
+                  <p className="relative text-xs leading-relaxed tracking-wide text-amber-200/70 md:text-sm">
+                    {t.dashboard.liveChatDesc}
+                  </p>
+
+                </div>
+              </Link>
+
+              {/* TELEFONA YÜKLE */}
+              <div className="relative h-full min-w-0 overflow-hidden rounded-3xl border border-amber-900/40 bg-gradient-to-br from-[#1F0F08] via-[#140804] to-[#2A1309] p-6 shadow-xl shadow-amber-500/5 backdrop-blur-xl">
+
+                <div className="absolute right-0 top-0 -mr-10 -mt-10 h-32 w-32 rounded-full bg-amber-500/10 blur-3xl" />
+
+                <div className="relative flex h-full flex-col">
+
+                  <div className="mb-4 flex items-center gap-4">
+
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10">
+                      <Smartphone className="h-5 w-5 text-amber-400" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold tracking-wide text-amber-100 md:text-base">
+                        senveben&apos;ı Telefona Yükle
+                      </h3>
+
+                      <span
+                        className={`mt-1 inline-block rounded-md border px-2 py-1 text-[9px] font-bold tracking-wider ${
+                          isStandalone
+                            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                            : "border-amber-500/20 bg-amber-500/10 text-amber-400"
+                        }`}
+                      >
+                        {isStandalone ? "TELEFONUNDA YÜKLÜ" : "ÜCRETSİZ"}
+                      </span>
+                    </div>
+
+                  </div>
+
+                  <p className="relative mb-4 text-xs leading-relaxed tracking-wide text-amber-200/70 md:text-sm">
+                    senveben&apos;a ana ekranından tek dokunuşla ulaş.
+                    Tarayıcıyı açmadan uygulama gibi kullan.
+                  </p>
+
+                  {!isStandalone && (
+                    <button
+                      type="button"
+                      onClick={handleInstallClick}
+                      className="relative mt-auto flex w-full items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500 hover:bg-amber-600 px-4 py-3 text-sm font-black text-stone-950 transition-all shadow-lg shadow-amber-500/10 active:scale-[0.99]"
+                    >
+                      <Download className="h-4 w-4" />
+                      Telefona Yükle
+                    </button>
+                  )}
+
+                  {isStandalone && (
+                    <div className="relative mt-auto flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-bold text-emerald-400">
+                      <Smartphone className="h-4 w-4" />
+                      senveben Telefonunda
+                    </div>
+                  )}
+
+                  {installMessage && (
+                    <p className="mt-3 text-xs leading-relaxed text-amber-300">
+                      {installMessage}
+                    </p>
+                  )}
+
+                </div>
+              </div>
+
+            </section>
+
+            {/* PWA KURULUM YARDIMI */}
+            {showInstallHelp && !isStandalone && (
+              <div className="mt-4 overflow-hidden rounded-2xl border border-amber-900/40 bg-[#160A05] shadow-xl shadow-black/20">
+
+                <div className="flex items-start justify-between gap-4 p-5">
+
+                  <div className="flex min-w-0 gap-3">
+
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/10">
+                      <Share2 className="h-5 w-5 text-amber-400" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-black text-amber-100">
+                        {isIOS
+                          ? "iPhone'a senveben Nasıl Eklenir?"
+                          : "senveben'ı Ana Ekrana Ekle"}
+                      </h3>
+
+                      {isIOS ? (
+                        <p className="mt-2 text-xs leading-6 text-amber-200/70 md:text-sm">
+                          Safari&apos;de alttaki
+                          <span className="font-bold text-amber-300">
+                            {" "}Paylaş{" "}
+                          </span>
+                          simgesine dokun. Açılan menüden
+                          <span className="font-bold text-white">
+                            {" "}Ana Ekrana Ekle{" "}
+                          </span>
+                          seçeneğini seç ve ardından
+                          <span className="font-bold text-amber-300">
+                            {" "}Ekle
+                          </span>
+                          butonuna dokun.
+                        </p>
+                      ) : (
+                        <p className="mt-2 text-xs leading-6 text-amber-200/70 md:text-sm">
+                          Tarayıcının menüsünü aç ve
+                          <span className="font-bold text-white">
+                            {" "}Uygulamayı yükle{" "}
+                          </span>
+                          veya
+                          <span className="font-bold text-white">
+                            {" "}Ana ekrana ekle{" "}
+                          </span>
+                          seçeneğini kullan. Kurulum seçeneği görünmüyorsa
+                          sayfayı normal tarayıcı sekmesinde açıp tekrar dene.
+                        </p>
+                      )}
+                    </div>
+
+                  </div>
+
+                  <button
+                    type="button"
+                    aria-label="Kurulum yardımını kapat"
+                    onClick={() => setShowInstallHelp(false)}
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-amber-900/40 bg-[#120703] text-amber-300 transition hover:bg-amber-900/20 hover:text-white"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+
+                </div>
+              </div>
+            )}
+
+            {/* =====================================================
+                ALT KARTLAR
+            ===================================================== */}
+            <section className="mt-6 grid w-full grid-cols-2 gap-4 md:grid-cols-2">
+
+              {/* YENİ BEĞENİ */}
+              <Link
+                href="/likes"
+                className="flex h-28 min-w-0 flex-col justify-between rounded-2xl border border-amber-900/40 bg-[#160A05] p-4 transition-all hover:border-amber-500/40"
+              >
+                <Heart className="h-4 w-4 text-amber-500" />
+
+                <div>
+                  <span className="block text-xs font-bold text-amber-100">
+                    {t.dashboard.newLike}
+                  </span>
+
+                  <span className="mt-0.5 block text-[10px] font-semibold text-emerald-400">
+                    ● {t.dashboard.active}
+                  </span>
+                </div>
+              </Link>
+
+              {/* MESAJLAR */}
+              <Link
+                href="/messages"
+                className="flex h-28 min-w-0 flex-col justify-between rounded-2xl border border-amber-900/40 bg-[#160A05] p-4 transition-all hover:border-amber-500/40"
+              >
+                <MessageCircle className="h-4 w-4 text-amber-400" />
+
+                <div>
+                  <span className="block text-xs font-bold text-amber-100">
+                    {t.dashboard.messages}
+                  </span>
+
+                  <span className="mt-0.5 block text-[10px] font-medium text-amber-300/50">
+                    {t.dashboard.openChats}
+                  </span>
+                </div>
+              </Link>
+
+            </section>
+
+            {/* ALT BOŞLUK */}
+            <div className="h-10" />
+
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
