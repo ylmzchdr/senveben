@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -6,7 +6,6 @@ import { useI18n } from "@/lib/i18n-context";
 import {
   Bell,
   ChevronRight,
-  Compass,
   Crown,
   Gauge,
   Heart,
@@ -53,7 +52,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
       profile: "Profilim",
       settings: "Ayarlar",
       help: "Yardım Merkezi",
-      platform: "SenVeBen.TR KALİTESİNDE GÜVENLİ DENEYİM",
+      platform: "SenVeBen.com.tr KALİTESİNDE GÜVENLİ DENEYİM",
 
       menu: "Kumanda Merkezi",
       account: "Hesabım",
@@ -77,7 +76,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
       profile: "Profilim",
       settings: "Tənzimləmələr",
       help: "Kömək Mərkəzi",
-      platform: "SenVeBen.TR KEYFİYYƏTİNDƏ TƏHLÜKƏSİZ TƏCRÜBƏ",
+      platform: "SenVeBen.com.tr KEYFİYYƏTİNDƏ TƏHLÜKƏSİZ TƏCRÜBƏ",
 
       menu: "İdarəetmə Mərkəzi",
       account: "Hesabım",
@@ -101,7 +100,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
       profile: "My Profile",
       settings: "Settings",
       help: "Help Center",
-      platform: "SECURE SenVeBen.TR EXPERIENCE",
+      platform: "SECURE SenVeBen.com.tr EXPERIENCE",
       menu: "Control Center",
       account: "My Account",
       special: "Special",
@@ -124,7 +123,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
       profile: "Мой профиль",
       settings: "Настройки",
       help: "Центр помощи",
-      platform: "БЕЗОПАСНЫЙ ОПЫТ SenVeBen.TR",
+      platform: "БЕЗОПАСНЫЙ ОПЫТ SenVeBen.com.tr",
       menu: "Центр управления",
       account: "Мой аккаунт",
       special: "Особое",
@@ -147,7 +146,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
       profile: "ملفي الشخصي",
       settings: "الإعدادات",
       help: "مركز المساعدة",
-      platform: "تجربة SenVeBen.TR الآمنة",
+      platform: "تجربة SenVeBen.com.tr الآمنة",
       menu: "مركز التحكم",
       account: "حسابي",
       special: "مميز",
@@ -313,13 +312,10 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
             className="group flex items-center gap-3 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80"
           >
             <div className="relative flex h-12 w-12 shrink-0 items-center justify-center">
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 opacity-90 shadow-[0_12px_35px_rgba(245,158,11,0.28)] transition-transform duration-300 group-hover:scale-105" />
-
-              <div className="absolute inset-[1px] rounded-[15px] bg-gradient-to-br from-amber-200/20 to-transparent" />
-
-              <Heart
-                className="relative z-10 h-6 w-6 fill-stone-950 text-stone-950"
-                strokeWidth={1.8}
+              <img
+                src="/apple-icon.png"
+                alt="SenVeBen Logo"
+                className="h-12 w-12 rounded-2xl border border-amber-500/40 object-cover shadow-[0_12px_35px_rgba(245,158,11,0.28)] transition-transform duration-300 group-hover:scale-105"
               />
 
               <span className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full border-2 border-[#160A05] bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,0.7)]" />
@@ -331,140 +327,3 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
                   SEN
                 </span>
 
-                <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 bg-clip-text text-[20px] font-black tracking-[-0.04em] text-transparent">
-                  VEBEN
-                </span>
-              </div>
-
-              <p className="mt-0.5 truncate text-[10px] font-semibold uppercase tracking-[0.2em] text-amber-300/60">
-                {copy.platform}
-              </p>
-            </div>
-          </Link>
-        </div>
-
-        {/* MENÜ ALANI */}
-        <div className="flex-1 overflow-y-auto px-4 py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <nav aria-label={copy.mainMenu}>
-            <p className="mb-2.5 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400/50">
-              {copy.menu}
-            </p>
-
-            <div className="space-y-1.5">
-              {mainMenuItems.map(renderMenuItem)}
-            </div>
-          </nav>
-
-          <div className="my-5 h-px bg-gradient-to-r from-transparent via-amber-900/40 to-transparent" />
-
-          <nav aria-label={copy.accountMenu}>
-            <p className="mb-2.5 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400/50">
-              {copy.account}
-            </p>
-
-            <div className="space-y-1.5">
-              {accountMenuItems.map(renderMenuItem)}
-            </div>
-          </nav>
-
-          {/* PREMIUM */}
-          <div className="relative mt-6 overflow-hidden rounded-[24px] border border-amber-700/30 bg-gradient-to-br from-amber-900/30 via-[#2A1309]/50 to-amber-900/20 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.22)]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-7 -top-9 h-24 w-24 rounded-full bg-amber-500/20 blur-3xl"
-            />
-
-            <div className="relative">
-              <div className="mb-4 flex items-start justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
-                  <Crown
-                    className="h-5 w-5"
-                    strokeWidth={1.9}
-                  />
-                </span>
-
-                <span className="flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-amber-300">
-                  <Sparkles className="h-3 w-3" />
-                  {copy.special}
-                </span>
-              </div>
-
-              <h3 className="text-base font-extrabold tracking-tight text-amber-100">
-                SenVeBen Premium
-              </h3>
-
-              <p className="mt-1.5 text-[11px] leading-5 text-amber-200/60">
-                {copy.premiumText}
-              </p>
-
-              <Link
-                href="/premium"
-                className="mt-4 flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 px-3 text-xs font-extrabold text-stone-950 shadow-[0_10px_30px_rgba(245,158,11,0.2)] transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-              >
-                {copy.premiumCta}
-
-                <ChevronRight
-                  className="h-4 w-4"
-                  strokeWidth={2.2}
-                />
-              </Link>
-            </div>
-          </div>
-
-          {/* GÜVENLİ BAĞLANTI */}
-          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
-              <ShieldCheck
-                className="h-[18px] w-[18px]"
-                strokeWidth={1.9}
-              />
-            </span>
-
-            <div className="min-w-0">
-              <p className="text-[11px] font-bold text-amber-100">
-                {copy.secure}
-              </p>
-
-              <p className="mt-0.5 text-[10px] text-amber-200/50">
-                {copy.protected}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* EN ALT BÖLÜM */}
-        <div className="relative border-t border-amber-900/40 p-4 bg-[#140804]">
-          <div className="mb-2">
-            {renderMenuItem(settingsMenuItem)}
-          </div>
-
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="group flex min-h-12 w-full items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-left text-amber-200/60 transition-all duration-300 hover:border-red-500/20 hover:bg-red-500/10 hover:text-red-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400/60"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-900/40 bg-[#120703] transition-all duration-300 group-hover:border-red-500/30 group-hover:bg-red-500/20">
-              <LogOut
-                className="h-[19px] w-[19px]"
-                strokeWidth={1.9}
-              />
-            </span>
-
-            <span className="flex-1 text-base font-semibold">
-              {copy.logout}
-            </span>
-
-            <ChevronRight
-              className="h-4 w-4 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-              strokeWidth={2}
-            />
-          </button>
-
-          <p className="mt-3 text-center text-[9px] font-medium tracking-[0.08em] text-amber-400/40">
-            SenVeBen © 2026
-          </p>
-        </div>
-      </div>
-    </aside>
-  );
-}
