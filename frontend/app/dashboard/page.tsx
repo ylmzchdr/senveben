@@ -222,20 +222,21 @@ export default function DashboardPage() {
             ===================================================== */}
             <div className="mb-2 flex w-full flex-col items-center justify-center gap-3 text-center">
 
-              <div className="flex select-none items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/20 border border-amber-500/40 shadow-lg shadow-amber-500/20">
-                  <span className="text-xl font-black tracking-tighter text-amber-400">
-                    E
-                  </span>
-                </div>
+                            <div className="flex select-none items-center gap-2.5">
+                <img
+                  src="/apple-icon.png"
+                  alt="SenVeBen Logo"
+                  className="h-10 w-10 rounded-xl border border-amber-500/40 object-cover shadow-lg shadow-amber-500/20"
+                />
 
                 <h1 className="text-3xl font-black tracking-tight text-amber-400">
                   senveben
                   <span className="text-xl font-bold text-amber-300">
-                    .TR
+                    .com.tr
                   </span>
                 </h1>
               </div>
+
 
               <div className="inline-flex items-center gap-2 rounded-full border border-amber-900/40 bg-[#140804] px-4 py-1.5 backdrop-blur-md">
                 <span className="relative flex h-2 w-2">
