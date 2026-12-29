@@ -218,9 +218,7 @@ export default function DashboardPage() {
         <main className="min-h-screen min-w-0 flex-1 overflow-x-hidden">
           <div className="w-full pl-0 pr-4 pb-10 pt-4 sm:pr-5 md:pr-6 lg:pr-7 xl:pr-8">
 
-            {/* =====================================================
-                senveben LOGO + SLOGAN (GÜNCELLENDİ)
-            ===================================================== */}
+            {/* senveben LOGO + SLOGAN */}
             <div className="mb-2 flex w-full flex-col items-center justify-center gap-3 text-center">
 
               <div className="flex select-none items-center gap-2.5">
@@ -313,3 +311,8 @@ export default function DashboardPage() {
                 </div>
               </Link>
 
+            </section>
+
+            <section className="mt-6 grid w-full grid-cols-1 gap-6 md:grid-cols-2">
+
+              {/* CANLI SOHBET */}
