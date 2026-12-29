@@ -65,7 +65,6 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
       mainMenu: "Ana menü",
       accountMenu: "Hesap menüsü",
     },
-
     AZ: {
       home: "Ana Səhifə",
       discover: "Sənə Uyğun Şəxsi Tap",
@@ -88,7 +87,6 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
       mainMenu: "Ana menyu",
       accountMenu: "Hesab menyusu",
     },
-
     EN: {
       home: "Home",
       discover: "Discover",
@@ -111,7 +109,6 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
       mainMenu: "Main menu",
       accountMenu: "Account menu",
     },
-
     RU: {
       home: "Главная",
       discover: "Поиск",
@@ -134,7 +131,6 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
       mainMenu: "Главное меню",
       accountMenu: "Меню аккаунта",
     },
-
     AR: {
       home: "الرئيسية",
       discover: "اكتشف",
@@ -162,39 +158,15 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
   const copy = copyMap[(lang as keyof typeof copyMap)] || copyMap.TR;
 
   const mainMenuItems: MenuItem[] = [
-    {
-      label: copy.home,
-      href: "/dashboard",
-      icon: Gauge,
-    },
-    {
-      label: copy.likes,
-      href: "/likes",
-      icon: Heart,
-    },
-    {
-      label: copy.messages,
-      href: "/messages",
-      icon: MessageCircle,
-    },
-    {
-      label: copy.notifications,
-      href: "/notifications",
-      icon: Bell,
-    },
+    { label: copy.home, href: "/dashboard", icon: Gauge },
+    { label: copy.likes, href: "/likes", icon: Heart },
+    { label: copy.messages, href: "/messages", icon: MessageCircle },
+    { label: copy.notifications, href: "/notifications", icon: Bell },
   ];
 
   const accountMenuItems: MenuItem[] = [
-    {
-      label: copy.profile,
-      href: "/profile",
-      icon: UserRound,
-    },
-    {
-      label: copy.help,
-      href: "/help",
-      icon: HelpCircle,
-    },
+    { label: copy.profile, href: "/profile", icon: UserRound },
+    { label: copy.help, href: "/help", icon: HelpCircle },
   ];
 
   const settingsMenuItem: MenuItem = {
@@ -202,24 +174,16 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
     href: "/settings",
     icon: Settings,
   };
-
   const handleLogout = () => {
     try {
       localStorage.removeItem("accessToken");
       localStorage.removeItem("refreshToken");
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-
       sessionStorage.clear();
-
-      document.cookie =
-        "accessToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-
-      document.cookie =
-        "refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-
-      document.cookie =
-        "token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+      document.cookie = "accessToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+      document.cookie = "refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+      document.cookie = "token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
     } finally {
       router.push("/");
       router.refresh();
@@ -236,9 +200,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
         href={item.href}
         aria-current={active ? "page" : undefined}
         className={[
-          "group relative flex min-h-12 items-center gap-3 rounded-2xl px-3.5 py-3",
-          "transition-all duration-300 ease-out",
-          "focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80",
+          "group relative flex min-h-12 items-center gap-3 rounded-2xl px-3.5 py-3 transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80",
           active
             ? "bg-gradient-to-r from-amber-500/25 via-amber-600/15 to-amber-900/10 text-amber-100 shadow-[0_12px_35px_rgba(245,158,11,0.12)]"
             : "text-amber-200/70 hover:bg-amber-900/20 hover:text-amber-100",
@@ -250,32 +212,24 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
             className="absolute bottom-2 left-0 top-2 w-1 rounded-r-full bg-gradient-to-b from-amber-400 via-amber-500 to-amber-600 shadow-[0_0_18px_rgba(245,158,11,0.85)]"
           />
         )}
-
         <span
           className={[
-            "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border",
-            "transition-all duration-300",
+            "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-300",
             active
               ? "border-amber-500/30 bg-amber-500/20 text-amber-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
               : "border-amber-900/30 bg-[#120703] text-amber-400/60 group-hover:border-amber-700/40 group-hover:bg-amber-900/20 group-hover:text-amber-300",
           ].join(" ")}
         >
-          <Icon
-            className="h-[19px] w-[19px]"
-            strokeWidth={1.9}
-          />
+          <Icon className="h-[19px] w-[19px]" strokeWidth={1.9} />
         </span>
-
         <span className="min-w-0 flex-1 truncate text-base font-semibold tracking-[0.01em]">
           {item.label}
         </span>
-
         {item.badge && (
           <span className="rounded-full border border-amber-500/30 bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">
             {item.badge}
           </span>
         )}
-
         <ChevronRight
           className={[
             "h-4 w-4 shrink-0 transition-all duration-300",
@@ -291,37 +245,92 @@ export default function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose
 
   return (
     <aside className={`fixed inset-y-0 left-0 z-50 flex h-full w-64 flex-col overflow-hidden border-r border-amber-900/40 bg-[#160A05] transition-all duration-300 md:sticky md:top-0 md:flex ${isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 -top-28 h-72 w-72 rounded-full bg-amber-500/[0.12] blur-[90px]"
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 -right-28 h-72 w-72 rounded-full bg-amber-700/[0.08] blur-[100px]"
-      />
-
       <div className="relative z-10 flex h-full min-h-screen flex-col">
-        {/* LOGO */}
         <div className="border-b border-amber-900/40 px-5 pb-5 pt-6">
-          <Link
-            href="/dashboard"
-            className="group flex items-center gap-3 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80"
-          >
+          <Link href="/dashboard" className="group flex items-center gap-3 rounded-2xl">
             <div className="relative flex h-12 w-12 shrink-0 items-center justify-center">
               <img
                 src="/apple-icon.png"
                 alt="SenVeBen Logo"
                 className="h-12 w-12 rounded-2xl border border-amber-500/40 object-cover shadow-[0_12px_35px_rgba(245,158,11,0.28)] transition-transform duration-300 group-hover:scale-105"
               />
-
               <span className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full border-2 border-[#160A05] bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,0.7)]" />
             </div>
-
             <div className="min-w-0">
               <div className="flex items-center gap-1">
-                <span className="text-[20px] font-black tracking-[-0.04em] text-amber-50">
-                  SEN
-                </span>
+                <span className="text-[20px] font-black tracking-[-0.04em] text-amber-50">SEN</span>
+                <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 bg-clip-text text-[20px] font-black tracking-[-0.04em] text-transparent">VEBEN</span>
+              </div>
+              <p className="mt-0.5 truncate text-[10px] font-semibold uppercase tracking-[0.2em] text-amber-300/60">
+                {copy.platform}
+              </p>
+            </div>
+          </Link>
+        </div>
 
+        <div className="flex-1 overflow-y-auto px-4 py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <nav aria-label={copy.mainMenu}>
+            <p className="mb-2.5 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400/50">{copy.menu}</p>
+            <div className="space-y-1.5">{mainMenuItems.map(renderMenuItem)}</div>
+          </nav>
+
+          <div className="my-5 h-px bg-gradient-to-r from-transparent via-amber-900/40 to-transparent" />
+
+          <nav aria-label={copy.accountMenu}>
+            <p className="mb-2.5 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400/50">{copy.account}</p>
+            <div className="space-y-1.5">{accountMenuItems.map(renderMenuItem)}</div>
+          </nav>
+
+          <div className="relative mt-6 overflow-hidden rounded-[24px] border border-amber-700/30 bg-gradient-to-br from-amber-900/30 via-[#2A1309]/50 to-amber-900/20 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.22)]">
+            <div className="relative">
+              <div className="mb-4 flex items-start justify-between">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+                  <Crown className="h-5 w-5" strokeWidth={1.9} />
+                </span>
+                <span className="flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-amber-300">
+                  <Sparkles className="h-3 w-3" />
+                  {copy.special}
+                </span>
+              </div>
+              <h3 className="text-base font-extrabold tracking-tight text-amber-100">SenVeBen Premium</h3>
+              <p className="mt-1.5 text-[11px] leading-5 text-amber-200/60">{copy.premiumText}</p>
+              <Link
+                href="/premium"
+                className="mt-4 flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 px-3 text-xs font-extrabold text-stone-950 shadow-[0_10px_30px_rgba(245,158,11,0.2)] transition-all duration-300 hover:-translate-y-0.5"
+              >
+                {copy.premiumCta}
+                <ChevronRight className="h-4 w-4" strokeWidth={2.2} />
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
+              <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={1.9} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold text-amber-100">{copy.secure}</p>
+              <p className="mt-0.5 text-[10px] text-amber-200/50">{copy.protected}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative border-t border-amber-900/40 p-4 bg-[#140804]">
+          <div className="mb-2">{renderMenuItem(settingsMenuItem)}</div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="group flex min-h-12 w-full items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-left text-amber-200/60 transition-all duration-300 hover:border-red-500/20 hover:bg-red-500/10 hover:text-red-300"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-900/40 bg-[#120703] transition-all duration-300 group-hover:border-red-500/30 group-hover:bg-red-500/20">
+              <LogOut className="h-[19px] w-[19px]" strokeWidth={1.9} />
+            </span>
+            <span className="flex-1 text-base font-semibold">{copy.logout}</span>
+            <ChevronRight className="h-4 w-4 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" strokeWidth={2} />
+          </button>
+          <p className="mt-3 text-center text-[9px] font-medium tracking-[0.08em] text-amber-400/40">SenVeBen © 2026</p>
+        </div>
+      </div>
+    </aside>
+  );
+}
