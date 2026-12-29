@@ -74,14 +74,23 @@ export default function Home() {
           >
             Gizlilik Politikası
           </a>
+                    <a 
+            href="/kullanim-kosullari.html" 
+            className="text-amber-300/80 hover:text-amber-200 underline transition"
+          >
+            Kullanım Koşulları
+          </a>
+
           <a 
             href="mailto:ylmzchdr@gmail.com" 
             className="text-amber-300/80 hover:text-amber-200 underline transition"
           >
             İletişim
           </a>
+          
         </div>
       </footer>
+      
     </div>
   );
 }
